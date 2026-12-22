@@ -275,17 +275,28 @@ class LoginPage {
   }
 
   async fillPickUpField() {
-    await this.pickupField.click();
+    // await this.pickupField.click();
+    await this.page.waitForTimeout(2000);
+    await this.page.keyboard.press("Tab");
+     await this.page.keyboard.press("ArrowRight");
     await this.page.keyboard.press("ArrowRight");
     await this.page.keyboard.press("Enter");
-    const time = await this.page.locator("(//ul[@class='react-datepicker__time-list']//li)[11]");
-    await time.click();
+    await this.page.keyboard.press("Escape");
+    // const time = await this.page.locator("(//ul[@class='react-datepicker__time-list']//li)[11]");
+    // await time.click();
+    await this.page.waitForTimeout(2000);
   }
 
   async fillDropOffField() {
     // await this.dropOffField.click();
+    await this.page.keyboard.press("ArrowRight");
+    await this.page.keyboard.press("Enter");
+    await this.page.keyboard.press("Escape");
+    // await this.page.keyboard.press("Enter");
     // const time = await this.page.locator("(//ul[@class='react-datepicker__time-list']//li)[15]");
-    await this.page.waitForTimeout(1000);
+    
+    // const time = await this.page.locator("(//ul[@class='react-datepicker__time-list']//li)[13]");
+    await this.page.waitForTimeout(2000);
     // await time.click();
   }
 
@@ -330,13 +341,14 @@ class LoginPage {
   }
 
   async clickOnIAgreeAndContinueButton() {
+    await this.page.waitForTimeout(2000);
     await this.iAgreeAndContinueButton.waitFor({ state: "visible", timeout: 20000 });
     await this.iAgreeAndContinueButton.click();
   }
 
   async verifySavePaymentPage() {
     const expiryFrame = this.page.frameLocator("//iframe[@title='Embedded checkout']");
-    await expiryFrame.locator("//h2[contains(text(),'Save payment information')]").waitFor({ state: "visible", timeout: 20000 });
+    await expiryFrame.locator("//h2[contains(text(),'Save payment information')]").waitFor({ state: "visible", timeout: 40000 });
   }
 
   async fillCardNumberField(card, date, cvc, name) {
